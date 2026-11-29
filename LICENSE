@@ -1,0 +1,15 @@
+Dual Licensing Notice
+=====================
+
+Copyright (c) 2026 Seth Rehwaldt
+
+1. Code, formalizations, certificates, and data are licensed under the MIT
+   License. This includes Lean and Python sources, certificate data, toolchain
+   and build configuration, and checksum manifests. See LICENSE-MIT.
+
+2. Manuscripts and documentation are licensed under the Creative Commons
+   Attribution 4.0 International License (CC BY 4.0). This includes LaTeX and
+   bibliography sources, compiled PDFs, Markdown, and reproduction instructions.
+   See LICENSE-CC-BY-4.0.
+
+Files distributed in the reproducibility supplement follow the same terms.

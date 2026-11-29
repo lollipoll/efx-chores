@@ -33,3 +33,7 @@ python3 -I -B papers/three_exception_chores_efx/verify_publication.py
 ```
 
 The expected result is 4,610 declarations checked by Nanoda. The [supplement instructions](papers/three_exception_chores_efx/REPRODUCE.txt) include archive checksum verification. The public Lean statements are [the three-type theorem](papers/three_type_chores_efx/lean/ThreeTypeChoresEFX/MainTheorem.lean), [the three-exception theorem](research/lean_three_exc/ThreeExc/ThreeExcMain.lean), and [the literal deletion formulation](papers/three_exception_chores_efx/PublicationCheck.lean).
+
+## License
+
+The Lean and Python code, certificates, and data are under the [MIT License](LICENSE-MIT). The manuscripts and documentation are under [CC BY 4.0](LICENSE-CC-BY-4.0). The [licensing notice](LICENSE) also applies to files in the supplement.

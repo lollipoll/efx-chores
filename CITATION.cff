@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: Cite this record for the Lean formalizations and verification code. Cite the individual preprints for the mathematical results.
 type: software
 title: "Envy-free allocation of indivisible chores: Lean proofs and verification artifacts"
+version: "1.0.0"
+license: MIT
 authors:
   - family-names: Rehwaldt
     given-names: Seth
@@ -11,7 +13,7 @@ abstract: >-
   envy-free allocation results for three additive chore agents: at most three
   cost columns with arbitrary multiplicities, and one common cost column with
   at most three exceptional physical chores. Includes the two preprints and
-  reproducibility instructions.
+  reproducibility instructions. The manuscripts and documentation use CC BY 4.0.
 keywords:
   - fair division
   - indivisible chores
