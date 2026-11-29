@@ -1,0 +1,351 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={The Agent Threshold for EFX with Three Types of Indivisible Chores},
+  pdfauthor={Seth Rehwaldt}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\EFX}{\mathrm{EFX}_0}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[EFX with Three Types of Chores]{The Agent Threshold for EFX with Three Types of Indivisible Chores}
+\author{Seth Rehwaldt}
+\date{November 27, 2026}
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+With at most three types of indivisible chores, a complete allocation that is envy-free up to any chore exists for every instance exactly when there are at most three agents. We prove the positive result for three agents and arbitrary type multiplicities. The negative direction for four or more agents is due to He and Tao. Two chores have the same type when their costs agree for every agent. Costs may be zero, and the fairness condition includes deletion of a zero-cost chore.
+
+The proof reduces distinct cheapest types to two ordering profiles and 125 multiplicity classes per profile. Integer certificates select small allocations that extend by giving equal numbers of copies to each agent. With four types, we exhibit fair instances in which every fair allocation has an arbitrarily large difference between the numbers of copies of one type assigned to two agents. Lean verifies the three-type existence theorem over linearly ordered commutative rings and the four-type lower bound. We also give explicit obstructions to several incremental allocation rules.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Fair division of indivisible chores seeks a complete partition $A = (A_0, \dots, A_{n-1})$ of a finite set $M$ of $m$ chores among $n$ agents with additive nonnegative cost functions $c_i : M \to R_{\ge 0}$ satisfying \emph{strong envy-freeness up to any chore} ($\EFX$): for all $i, j$ and every $e \in A_i$,
+\begin{equation}\label{eq:efx0}
+  c_i(A_i) - c_i(e) \le c_i(A_j).
+\end{equation}
+Notice that~\eqref{eq:efx0} quantifies over \emph{all} chores $e \in A_i$, including zero-cost chores (the strongest variant of chore EFX, denoted $\EFX$~\cite{CaragiannisEtAl2019,PlautRoughgarden2020,KobayashiMaharaSakamoto2023}).
+
+Aziz, Lindsay, Ritossa, and Suzuki~\cite{AzizEtAl2023} give a polynomial-time EFX algorithm for two chore types and any number of agents. He and Tao~\cite{HeTao2026} construct three-type instances without EFX for each $n\ge4$. We consider the remaining three-agent case at that same type count, allowing arbitrarily many copies. The number of types counts whole cost columns. Bounding the number of distinct entries within each agent's row is a different restriction.
+
+For three agents without a type bound, Kobayashi, Mahara, and Sakamoto~\cite{KobayashiMaharaSakamoto2023} cover at most six chores and Zhang~\cite{Zhang2026} covers seven and eight. An unrefereed certificate release claims the nine-chore case~\cite{NineChores2026}. Our proof is independent of these finite-cardinality computations. For additive goods, Chaudhury, Garg, and Mehlhorn~\cite{ChaudhuryGargMehlhorn2024} establish existence for three agents.
+
+\subsection{Main Results}
+
+An instance has \emph{at most $T$ chore types} if there exist a type map $\tau : M \to \{0, \dots, T-1\}$ and a nonnegative cost matrix $\mathrm{col} : \{0,\dots,n-1\} \times \{0,\dots,T-1\} \to R_{\ge 0}$ such that $c_i(e) = \mathrm{col}(i, \tau(e))$ for all $i, e$.
+
+\begin{theorem}[Complete $3$-Agent, $3$-Chore-Type $\EFX$ Existence]\label{thm:main}
+Let $R$ be any linearly ordered commutative ring with $0 < 1$ (in particular $R \in \{\Z, \Q, \R\}$). For every $m \in \N$ and every $3$-agent additive chore instance with at most $T \le 3$ distinct chore types and arbitrary nonnegative costs in $R$ (including zero-cost chores and ties), there exists a complete strong $\EFX$ allocation.
+\end{theorem}
+
+Combining Theorem~\ref{thm:main} with the $n \ge 4$, $T = 3$ non-existence theorem of He and Tao~\cite{HeTao2026} immediately yields an exact sharp dichotomy:
+
+\begin{corollary}[Exact Three-Chore-Type Dichotomy]\label{cor:dichotomy}
+Every $n$-agent additive chore instance with at most $T = 3$ distinct chore types admits a complete strong $\EFX$ allocation if and only if $n \le 3$.
+\end{corollary}
+
+For one agent the assertion is vacuous. For two agents the cutter sorts chores by decreasing cost and assigns each to her cheaper pile. Removing the last chore placed in a nonempty pile leaves a cost at most the final cost of the other pile. That last chore is a cheapest member. The chooser takes her cheaper pile and the cutter receives the other one.
+
+Our proof of Theorem~\ref{thm:main} relies on an \emph{equal-padding reduction}: whenever all three chore types are present and no two agents share a cheapest type, every instance reduces to one of $250$ finite cases ($2$ canonical preference profiles $\times$ $5^3$ multiplicity classes), each solved by taking a small bounded seed allocation and adding equal multiples of every abundant chore type to all three bundles. A natural question is whether this finite-seed equal-padding technique can be scaled to $T = 4$ chore types. Our second main theorem proves that it fails sharply and quantitatively at $T = 4$:
+
+\begin{theorem}[Sharp $T = 4$ Unbounded-Imbalance Phase Transition]\label{thm:t4barrier}
+For each integer $M \ge 1$, consider the $3$-agent, $4$-chore-type instance with multiplicity vector $k = (1, 1, 12M, 1)$ and strictly positive cost matrix
+\begin{equation}\label{eq:C4}
+  C(M) = \begin{pmatrix}
+    1 & M^2 & 1 & M \\
+    M^2 & 1 & 1 & M \\
+    1 & M & 1 & M^2
+  \end{pmatrix}.
+\end{equation}
+\begin{enumerate}
+  \item For every $M \ge 1$, the instance admits a complete strong $\EFX$ allocation (explicitly, assigning types $0, 3$ to agent $0$, type $1$ to agent $1$, and splitting the $12M$ copies of type $2$ as $(3M, 4M, 5M)$).
+  \item For every $M \ge 15$, \emph{every} complete strong $\EFX$ allocation of $C(M)$ has type-$2$ bundle counts $(a_0, a_1, a_2)$ satisfying
+  \[
+    \max_{i, j \in \{0,1,2\}} |a_i - a_j| \ge M - 2.
+  \]
+\end{enumerate}
+Consequently, no bounded-seed equal-padding scheme can cover $T \ge 4$ chore types.
+\end{theorem}
+
+\begin{remark}
+Exhaustive enumeration over all $444{,}717$ allocations at $M = 15$ ($834$ $\EFX$ solutions) and all $505{,}467$ allocations at $M = 16$ ($919$ $\EFX$ solutions) shows that the minimum achievable type-$2$ spread is exactly $13 = M - 2$ at $M = 15$ and $14 = M - 2$ at $M = 16$; thus the lower bound $M - 2$ in Theorem~\ref{thm:t4barrier} is tight.
+\end{remark}
+
+Finally, to clarify why goods-style incremental potentials fail for $3$-agent chores even at $m = 7$, we exhibit explicit positive integral obstructions:
+
+\begin{theorem}[Positive Integral $m = 7$ Algorithmic Obstructions]\label{thm:m7barriers}
+There exist explicit strictly positive integral $3$-agent, $7$-chore instances $\mathsf{MINIMUM}$, $\mathsf{MAXIMUM}$, and $\mathsf{RECUT}$ such that in each case the $6$-chore pair partition $P = (\{0,1\}, \{2,3\}, \{4,5\})$ is strong $\EFX$, admits no single-item insertion of chore $6$, and extends to a complete $7$-chore strong $\EFX$ allocation, while:
+\begin{enumerate}
+  \item On $\mathsf{MINIMUM}$ (resp.\ $\mathsf{MAXIMUM}$), $P$ is strictly cost-Pareto minimal (resp.\ maximal) among all $6$-chore strong $\EFX$ allocations, and \emph{no} complete $7$-chore strong $\EFX$ allocation weakly improves (resp.\ dominates) $P$'s own-cost vector.
+  \item On $\mathsf{RECUT}$, $P$ has no envy-improving $2$- or $3$-cycles, admits no valid $2$-agent recut of any two bundles together with chore $6$ (all $96$ recuts fail), and admits no $\EFX$-preserving sink swap replacing an owned chore by chore $6$.
+\end{enumerate}
+Moreover, an explicit $m = 6$ instance shows that arbitrary envy-improving $2$-cycle swaps can destroy strong $\EFX$, and an explicit $m = 9$ identical-agent instance shows that simultaneously adding one unit-cost chore to every bundle can destroy strong $\EFX$.
+\end{theorem}
+
+\subsection{Division-Free Verification Architecture}
+
+A technical highlight of our proof of Theorem~\ref{thm:main} is that it avoids all real-analytic compactness, perturbation, and tie-breaking limits. By writing every $\EFX$ condition as a homogeneous integer linear form $a x + b y + c z \le 0$ on the cone $0 \le x \le y \le z$ and certifying each leaf of each decision tree via a \emph{nonnegative integer homogeneous Farkas identity}
+\[
+  \sum_{k} w_k L_k = M \cdot (a, b, c) + (0, 0, D) \qquad (M > 0,\; D \ge 0,\; w_k \in \N),
+\]
+the entire theorem holds directly in any linearly ordered commutative ring $R$—simultaneously handling $\Z$, $\Q$, $\R$, zero-cost chores, and arbitrary cost ties with pure integer arithmetic. We formalized Theorems~\ref{thm:main} and~\ref{thm:t4barrier} completely in zero-dependency Lean~4.36.0 (Section~\ref{sec:formal}) and independently cross-checked all certificates and Theorems~\ref{thm:main}--\ref{thm:m7barriers} with a zero-float pure-Python verifier.
+
+\section{Preliminaries}
+
+Let $(R, +, -, \cdot, 0, 1, \le, <)$ be a linearly ordered commutative ring with $0 < 1$. In any such ring, $n \cdot x \le 0$ for an integer $n > 0$ implies $x \le 0$ (since $x > 0$ implies $n \cdot x > 0$). For a finite chore set $M = \{0, \dots, m-1\}$ and an allocation $\alpha : M \to \{0,1,2\}$ with bundles $A_j = \alpha^{-1}(j)$, write $c_i(A_j) = \sum_{e \in A_j} c_i(e)$. An allocation is \emph{complete strong $\EFX$} if~\eqref{eq:efx0} holds for all $i, j \in \{0,1,2\}$ and all $e \in A_i$. Note that if $A_i = \emptyset$, agent $i$'s condition holds vacuously; if $c_i(A_i) \le c_i(A_j)$ for all $j$ (we call such an agent a \emph{sink}), then nonnegativity of costs gives $c_i(A_i) - c_i(e) \le c_i(A_i) \le c_i(A_j)$, so every sink automatically satisfies $\EFX$.
+
+\section{Cheapest-Bundle Normalization and Shared-Cheapest Insertion}
+
+We first give a completely self-contained, loop-free proof of $3$-agent Cheapest-Bundle Normalization and Shared-Cheapest Insertion~\cite{KobayashiMaharaSakamoto2023,Zhang2026} that works over any linearly ordered commutative ring $R$ with arbitrary zeros and ties.
+
+\begin{lemma}[Loop-Free Cheapest-Bundle Normalization]\label{lem:norm}
+Let $A = (A_0, A_1, A_2)$ be a complete strong $\EFX$ allocation for $3$ additive chore agents with nonnegative costs in $R$. Then there exists a permutation $\pi$ of $\{0,1,2\}$ such that the reassigned allocation $B = (A_{\pi(0)}, A_{\pi(1)}, A_{\pi(2)})$ is complete strong $\EFX$ and has at least one sink $s \in \{0,1,2\}$ (i.e., $c_s(B_s) \le c_s(B_j)$ for all $j$).
+\end{lemma}
+
+\begin{proof}
+For each $i \in \{0,1,2\}$, pick $k_i \in \{0,1,2\}$ minimizing $c_i(A_j)$ over $j \in \{0,1,2\}$.
+\begin{itemize}
+  \item If $k_i = i$ for some $i$, take $\pi = \mathrm{id}$ and $s = i$.
+  \item If $k_a = b$ and $k_b = a$ for two distinct agents $a \ne b$ (with third agent $c$), swap bundles $A_a \leftrightarrow A_b$ and keep $A_c$ fixed. Then $a$ and $b$ both receive globally cheapest bundles (hence are sinks and automatically $\EFX$), while $c$'s bundle and the multiset of all bundles are unchanged, so $c$ retains $\EFX$.
+  \item Otherwise $(k_0, k_1, k_2)$ is a $3$-cycle permutation of $\{0,1,2\}$: either $(1,2,0)$ or $(2,0,1)$. Reassigning $B_i = A_{k_i}$ gives \emph{every} agent a globally cheapest bundle, so every agent is a sink and satisfies $\EFX$. \qedhere
+\end{itemize}
+\end{proof}
+
+Unlike arbitrary envy-cycle swaps (which can break strong $\EFX$ as shown in Section~\ref{sec:m7}), Lemma~\ref{lem:norm} only moves agents onto globally cheapest bundles, requires no termination argument, and handles arbitrary ties identically.
+
+\begin{lemma}[Shared-Cheapest Insertion]\label{lem:insert}
+Suppose a chore $e^* \in M$ is weakly cheapest across all of $M$ for two distinct agents $u \ne v$ (i.e., $c_u(e^*) \le c_u(e)$ and $c_v(e^*) \le c_v(e)$ for all $e \in M$). If $M \setminus \{e^*\}$ admits a complete strong $\EFX$ allocation, then $M$ admits a complete strong $\EFX$ allocation.
+\end{lemma}
+
+\begin{proof}
+Relabel agents so $\{u, v\} = \{0, 1\}$, and let $B = (B_0, B_1, B_2)$ be a complete strong $\EFX$ allocation of $M \setminus \{e^*\}$ having a sink (by Lemma~\ref{lem:norm}). Observe two basic facts:
+\begin{enumerate}
+  \item[(a)] Inserting $e^*$ into any bundle $B_s$ never violates $\EFX$ for any other agent $k \ne s$ (since $c_k(e^*) \ge 0$ can only increase $c_k(B_s)$).
+  \item[(b)] If $i \in \{0, 1\}$ receives $B_s \cup \{e^*\}$ where $c_i(B_s) \le c_i(B_j)$ for all $j$, then for every $e \in B_s \cup \{e^*\}$, $c_i(e^*) \le c_i(e)$, hence
+  \[
+    c_i(B_s \cup \{e^*\}) - c_i(e) = c_i(B_s) + (c_i(e^*) - c_i(e)) \le c_i(B_s) \le c_i(B_j) \le c_i(B_j'),
+  \]
+  so agent $i$ satisfies $\EFX$.
+\end{enumerate}
+Now proceed in four mutually exclusive steps:
+\begin{enumerate}
+  \item If agent $0$ (resp.\ agent $1$) is a sink in $B$, assign $B_0 \cup \{e^*\}$ to $0$ (resp.\ $B_1 \cup \{e^*\}$ to $1$) and leave the other bundles unchanged; $\EFX$ holds by (a) and (b).
+  \item Otherwise agent $2$ must be a sink in $B$. Try assigning $B_2' = B_2 \cup \{e^*\}$ to agent $2$ (keeping $B_0, B_1$ fixed). If agent $2$ satisfies $\EFX$, we are done by (a).
+  \item If agent $2$ violates $\EFX$ on $(B_0, B_1, B_2')$, then there exist $j_0 \in \{0,1\}$ and $e_0 \in B_2'$ with $c_2(B_{j_0}) < c_2(B_2') - c_2(e_0) \le c_2(B_2')$. Choosing $a \in \{0,1\}$ minimizing $c_2(B_a)$ (and letting $o = 1 - a$), we have $c_2(B_a) \le c_2(B_o)$ and $c_2(B_a) < c_2(B_2')$, so $B_a$ is a globally cheapest bundle for agent $2$ among $\{B_0, B_1, B_2'\}$.
+  \item Neither $a$ nor $o$ is a sink in $B$, so each prefers one of the other two bundles:
+  \begin{itemize}
+    \item If $B_2$ is cheapest for $a$ in $B$, assign $(a \leftarrow B_2',\; 2 \leftarrow B_a,\; o \leftarrow B_o)$: $a$ holds $\EFX$ by (b), $2$ is a sink, and $o$ retains $\EFX$ by (a).
+    \item Otherwise $B_o$ is cheapest for $a$ in $B$. If $B_a$ is cheapest for $o$ in $B$, assign $(a \leftarrow B_o \cup \{e^*\},\; o \leftarrow B_a,\; 2 \leftarrow B_2)$: $a$ holds $\EFX$ by (b), $o$ is a sink, and $2$ retains $\EFX$ by (a).
+    \item Finally, if $B_2$ is cheapest for $o$ in $B$, assign $(o \leftarrow B_2',\; a \leftarrow B_o,\; 2 \leftarrow B_a)$: $o$ holds $\EFX$ by (b), and both $a$ and $2$ are sinks. \qedhere
+  \end{itemize}
+\end{enumerate}
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}: Three Chore Types}\label{sec:thm1}
+
+We prove Theorem~\ref{thm:main} by induction on $m = |M|$. The base case $m = 0$ is vacuous. For $m \ge 1$, let $\mathrm{col} : \{0,1,2\}^2 \to R_{\ge 0}$ and $\tau : M \to \{0,1,2\}$ realize the instance, with type multiplicities $k_t = |\tau^{-1}(t)|$ for $t \in \{0,1,2\}$.
+
+\subsection{Reduction to Two Canonical Strict-Minimum Profiles}
+
+If $k_t = 0$ for some type $t$, then at most two chore types are present in $M$. Each of the three agents attains a minimum cost among present items; by the pigeonhole principle, two distinct agents $u \ne v$ attain their minimum on the same present type $t^*$. Picking any item $e^* \in \tau^{-1}(t^*)$ and applying Lemma~\ref{lem:insert} together with the induction hypothesis on $M \setminus \{e^*\}$ completes the case.
+
+Thus assume $k_0, k_1, k_2 \ge 1$. For each agent $i$, choose a permutation $p_i = (p_{i,0}, p_{i,1}, p_{i,2})$ of $\{0,1,2\}$ sorting row $i$ weakly increasingly: $\mathrm{col}(i, p_{i,0}) \le \mathrm{col}(i, p_{i,1}) \le \mathrm{col}(i, p_{i,2})$. If $p_{u,0} = p_{v,0}$ for any two distinct agents $u \ne v$, then any item $e^*$ of type $p_{u,0}$ is weakly cheapest for both $u$ and $v$, and Lemma~\ref{lem:insert} + induction immediately finishes the proof.
+
+Hence we may assume $p_{0,0}, p_{1,0}, p_{2,0}$ are pairwise distinct. Relabeling types so that $p_{i,0} = i$ for each $i \in \{0,1,2\}$, each agent $i$ has two possible orderings of the remaining two types, giving $2^3 = 8$ combinations. Under simultaneous agent-and-type permutations $S_3$ (which preserve $p_{i,0} = i$), these $8$ combinations collapse to exactly \emph{two} canonical profiles:
+\begin{align*}
+  \text{Profile } 0 \text{ (non-cyclic):} &\quad 0 \le 1 \le 2,\quad 1 \le 0 \le 2,\quad 2 \le 0 \le 1; \\
+  \text{Profile } 1 \text{ (cyclic):}     &\quad 0 \le 1 \le 2,\quad 1 \le 2 \le 0,\quad 2 \le 0 \le 1.
+\end{align*}
+Explicitly, the $8$ sign choices map into Profile~$0$ or~$1$ via the permutations $\mathrm{id}$, $(0\,1\,2)$, $(0\,2\,1)$, $(0\,1)$, $(0\,2)$, $(1\,2)$ (verified case-by-case in \texttt{MainTheorem.lean}).
+
+\subsection{Equal-Padding Invariance and the \texorpdfstring{$250$}{250}-Case Classification}
+
+Fix a canonical profile $P \in \{0, 1\}$ and positive multiplicities $(k_0, k_1, k_2) \in \N_{\ge 1}^3$. Define the \emph{multiplicity class} $c_t \in \{1, 2, 3, 4, 5\}$ of type $t$ by
+\[
+  c_t = \begin{cases} k_t & \text{if } k_t \le 2, \\ 3 + (k_t \bmod 3) & \text{if } k_t \ge 3. \end{cases}
+\]
+We say type $t$ is \emph{padded} if $k_t \ge 3$ (equivalently $c_t \ge 3$). A \emph{seed multiplicity} $s_t \in \N$ is valid for class $c_t$ if $s_t \le c_t$, $3 \mid (c_t - s_t)$, and $s_t = c_t$ whenever $c_t \le 2$. Given any valid seed $(s_0, s_1, s_2)$ and any $3 \times 3$ nonnegative integer seed count allocation $S = (S_{j,t})$ summing to $\sum_{j=0}^2 S_{j,t} = s_t$, define the \emph{equal-padded allocation} $Z = (Z_{j,t})$ by
+\[
+  Z_{j,t} = S_{j,t} + p_t, \qquad p_t = \frac{k_t - s_t}{3} \in \N.
+\]
+Crucially:
+\begin{enumerate}
+  \item Every bundle-difference cancels the padding identically: $Z_{i,t} - Z_{j,t} = S_{i,t} - S_{j,t}$ for all $i, j, t$.
+  \item If $Z_{i,t} > 0$, then either $S_{i,t} > 0$ or $p_t > 0$ (which implies $k_t \ge 3$, i.e., $c_t \ge 3$). Therefore, the cheapest type $t^*_i$ in agent $i$'s ordered support $\mathrm{supp}_i(S) = \{t : c_t \ge 3 \text{ or } S_{i,t} > 0\}$ satisfies $\mathrm{col}(i, t^*_i) \le \mathrm{col}(i, t)$ for every type $t$ with $Z_{i,t} > 0$.
+\end{enumerate}
+Write agent $i$'s sorted costs as $0 \le x_i \le y_i \le z_i$, where
+\[
+  (x_i, y_i, z_i) = (\mathrm{col}(i, o_{i,0}), \mathrm{col}(i, o_{i,1}), \mathrm{col}(i, o_{i,2})).
+\]
+The full equal-padded allocation $Z$ satisfies strong $\EFX$ for agent $i$ as
+soon as the two homogeneous integer linear forms for
+$j \in \{0,1,2\} \setminus \{i\}$ satisfy
+\begin{equation}\label{eq:homform}
+  a_{i,j} x_i + b_{i,j} y_i + d_{i,j} z_i \le 0,
+\end{equation}
+where the coefficient of $o_{i,r}$ is
+\[
+  S_{i, o_{i,r}} - S_{j, o_{i,r}} - \mathbf{1}_{o_{i,r} = t^*_i}.
+\]
+For each choice of seed allocation, these forms are determined by the profile
+and the multiplicity classes $(P, c_0, c_1, c_2)$. The resulting $2 \times 5^3 = 250$
+cases cover all positive multiplicity vectors $(k_0, k_1, k_2)$.
+
+\subsection{Homogeneous Integer Farkas Decision Trees}
+
+For each of the $250$ cases $(P, c_0, c_1, c_2)$, we provide:
+\begin{itemize}
+  \item a valid seed $(s_0, s_1, s_2)$ and a tiny list $\mathcal{C}$ of candidate seed allocations (averaging $1.10$ candidates per case; $276$ candidates across all $250$ cases, with $226$ of the $250$ cases solved by a single universal seed allocation!);
+  \item for each agent $i \in \{0,1,2\}$, a binary decision tree $T_i$ partitioning the ordered cone $\mathcal{K} = \{(x, y, z) \in R^3 : 0 \le x \le y \le z\}$ by homogeneous linear splits $\ell(x,y,z) \le 0$ versus $-\ell(x,y,z) \le 0$.
+\end{itemize}
+At each leaf of $T_i$ with active inequalities $L_1, \dots, L_r \in \Z^3$ (starting from the three base cone inequalities $(-1,0,0), (1,-1,0), (0,1,-1)$), every active candidate $\mathrm{cid} \in \mathcal{C}$ and every required $\EFX$ form $(a, b, d)$ is accompanied by explicit nonnegative integers $M > 0$, $D \ge 0$, and $w_1, \dots, w_r \in \N$ satisfying the exact integer vector identity
+\begin{equation}\label{eq:farkas}
+  \sum_{q=1}^{r} w_q L_q = (M a,\; M b,\; M d + D).
+\end{equation}
+Evaluating~\eqref{eq:farkas} at any $(x, y, z) \in R^3$ obeying $L_q(x, y, z) \le 0$ and $z \ge 0$ gives
+\[
+  M \cdot (a x + b y + d z) + D z = \sum_{q=1}^{r} w_q L_q(x, y, z) \le 0,
+\]
+whence $M \cdot (a x + b y + d z) \le -D z \le 0$ and therefore $a x + b y + d z \le 0$ since $M > 0$ in the linearly ordered ring $R$. Finally, for every triple of leaves $(m_0, m_1, m_2) \in \mathrm{Leaves}(T_0) \times \mathrm{Leaves}(T_1) \times \mathrm{Leaves}(T_2)$, we verify $m_0 \cap m_1 \cap m_2 \ne \emptyset$. Thus for any $(x_i, y_i, z_i) \in \mathcal{K}$ ($i = 0, 1, 2$), walking the three trees reaches leaves sharing a common seed allocation $S \in \mathcal{C}$ whose equal-padded extension $Z$ is guaranteed to be complete strong $\EFX$ over $R$.
+
+Across all $250$ cases, the $750$ decision trees have only $782$ leaves in total (maximum $3$ leaves per tree), so every single Farkas identity~\eqref{eq:farkas} and every leaf-triple intersection is checked directly by pure kernel reduction in Lean~4 (Section~\ref{sec:formal}) and independently confirmed via exact rational Sutherland--Hodgman polygon decomposition over $0 \le x \le y \le 1$ (total area $= \frac{1}{2}$ per agent in every case). This proves Theorem~\ref{thm:main}. \qed
+
+\section{Proof of Theorem~\ref{thm:t4barrier}: The Sharp \texorpdfstring{$T = 4$}{T = 4} Barrier}
+
+Fix $M \ge 1$ and the $4$-type cost matrix $C(M)$ in~\eqref{eq:C4} with multiplicities $k = (1, 1, 12M, 1)$. Any allocation is specified by the owners $(o_0, o_1, o_3) \in \{0,1,2\}^3$ of the single copies of types $0, 1, 3$ and the nonnegative integer counts $(a_0, a_1, a_2)$ of type-$2$ chores summing to $a_0 + a_1 + a_2 = 12M$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:t4barrier}]
+\emph{Part 1 (Existence for all $M \ge 1$).}
+Set $(o_0, o_1, o_3) = (0, 1, 0)$ and $(a_0, a_1, a_2) = (3M, 4M, 5M)$. The bundle costs $c_i(A_j)$ and trimmed own-costs $c_i(A_i) - \min_{e \in A_i} c_i(e)$ are:
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Agent $i$ & $c_i(A_0)$ & $c_i(A_1)$ & $c_i(A_2)$ & $\mathrm{trim}_i = c_i(A_i) - 1$ \\
+\midrule
+$0$ & $1 + 4M$ & $M^2 + 4M$ & $5M$ & $4M$ \\
+$1$ & $M^2 + 4M$ & $1 + 4M$ & $5M$ & $4M$ \\
+$2$ & $1 + M^2 + 3M$ & $5M$ & $5M$ & $5M - 1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $M \ge 1$, we have $4M \le M^2 + 4M$, $4M \le 5M$, and $5M - 1 \le 1 + M^2 + 3M$ (equivalently $2M - 2 \le M^2$, which holds for all $M \in \Z$ since $(M-1)^2 + 1 > 0$). Thus $\mathrm{trim}_i \le c_i(A_j)$ for all $i, j$, proving complete strong $\EFX$.
+
+\medskip
+\emph{Part 2 (Unbounded imbalance for all $M \ge 15$).}
+Assume $M \ge 15$ (so $M^2 \ge 15M$) and let $A = (o_0, o_1, o_3; a_0, a_1, a_2)$ be any complete strong $\EFX$ allocation of $C(M)$. We first rule out the three heavy self-assignments $o_1 = 0$, $o_0 = 1$, and $o_3 = 2$:
+\begin{itemize}
+  \item \emph{Case $o_1 = 0$.} Agent $0$ holds a chore of cost $M^2$. If $a_0 > 0$, deleting a type-$2$ chore (cost $1$) leaves cost $\ge M^2 + a_0 - 1 \ge M^2$, whereas $c_0(A_1) \le 1 + M + a_1 \le 13M + 1 < 15M \le M^2$, contradicting $\EFX$. Hence $a_0 = 0$. Similarly, if $o_0 = 0$ or $o_3 = 0$, deleting that chore leaves $M^2 > 13M + 1 \ge c_0(A_1)$, impossible. Therefore $A_0$ consists \emph{solely} of type~$1$, so $c_1(A_0) = 1$ and $c_2(A_0) = M$. By $\EFX$ against $A_0$, agent $1$ must have $a_1 \le 2$ (else deleting a type-$2$ chore leaves $\ge a_1 - 1 > 1$) and agent $2$ must have $a_2 \le M + 1$. Thus $12M = a_0 + a_1 + a_2 \le M + 3$, contradicting $M \ge 15$.
+  \item \emph{Case $o_0 = 1$.} Symmetrically, $a_1 = 0$ and $o_1 \ne 1, o_3 \ne 1$, leaving $A_1 = \{\text{type } 0\}$ with $c_0(A_1) = 1$ and $c_2(A_1) = 1$. Then $\EFX$ forces $a_0 \le 2$ and $a_2 \le 2$, contradicting $a_0 + a_1 + a_2 = 12M$.
+  \item \emph{Case $o_3 = 2$.} Symmetrically, $a_2 = 0$ and $o_0 \ne 2, o_1 \ne 2$, leaving $A_2 = \{\text{type } 3\}$ with $c_0(A_2) = M$ and $c_1(A_2) = M$. Then $\EFX$ forces $a_0 \le M + 1$ and $a_1 \le M + 1$, giving $12M \le 2M + 2$, contradicting $M \ge 15$.
+\end{itemize}
+Therefore $o_0 \in \{0, 2\}$, $o_1 \in \{1, 2\}$, and $o_3 \in \{0, 1\}$, leaving exactly $8$ placements:
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$(o_0, o_1, o_3)$ & Active $\EFX$ check & Resulting inequality & Forced spread \\
+\midrule
+$(0,1,0)$ & agent $0$ deletes type $0$ vs.\ $A_2$ & $M + a_0 \le a_2$ & $a_2 - a_0 \ge M$ \\
+$(0,1,1)$ & agent $1$ deletes type $1$ vs.\ $A_2$ & $M + a_1 \le a_2$ & $a_2 - a_1 \ge M$ \\
+$(0,2,0)$ & agent $0$ deletes type $0$ vs.\ $A_1$ & $M + a_0 \le a_1$ & $a_1 - a_0 \ge M$ \\
+$(0,2,1)$ & if $a_2 > 0$: agent $2$ deletes type $2$ vs.\ $A_0$ & $M + a_2 - 1 \le 1 + a_0$ & $a_0 - a_2 \ge M - 2$ \\
+          & if $a_2 = 0$: $a_0 + a_1 = 12M$ & $\max(a_0, a_1) \ge 6M$ & $\max(a_0, a_1) - a_2 \ge 6M$ \\
+$(2,1,0)$ & if $a_0 > 0$: agent $0$ deletes type $2$ vs.\ $A_2$ & $M + a_0 - 1 \le 1 + a_2$ & $a_2 - a_0 \ge M - 2$ \\
+          & if $a_0 = 0$: $a_1 + a_2 = 12M$ & $\max(a_1, a_2) \ge 6M$ & $\max(a_1, a_2) - a_0 \ge 6M$ \\
+$(2,1,1)$ & agent $1$ deletes type $1$ vs.\ $A_0$ & $M + a_1 \le a_0$ & $a_0 - a_1 \ge M$ \\
+$(2,2,0)$ & agent $2$ deletes type $0$ vs.\ $A_1$ & $M + a_2 \le a_1$ & $a_1 - a_2 \ge M$ \\
+$(2,2,1)$ & agent $2$ deletes type $0$ vs.\ $A_0$ & $M + a_2 \le a_0$ & $a_0 - a_2 \ge M$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In every case $\max_{i,j} |a_i - a_j| \ge M - 2$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:m7barriers}: Positive \texorpdfstring{$m = 7$}{m = 7} Obstructions}\label{sec:m7}
+
+The proof of Theorem~\ref{thm:m7barriers} is by explicit finite verification of the following strictly positive integral cost matrices (with $P = (\{0,1\}, \{2,3\}, \{4,5\})$ on chores $\{0,\dots,5\}$ and chore $6$ unallocated):
+\begin{align*}
+  \mathsf{MINIMUM} &= \begin{pmatrix}
+    21 & 7 & 27 & 9 & 22 & 22 & 30 \\
+    12 & 20 & 14 & 6 & 1 & 18 & 27 \\
+    15 & 3 & 23 & 20 & 14 & 4 & 22
+  \end{pmatrix}, \\
+  \mathsf{MAXIMUM} &= \begin{pmatrix}
+    22 & 2 & 29 & 27 & 3 & 28 & 12 \\
+    12 & 16 & 8 & 25 & 29 & 1 & 1 \\
+    21 & 25 & 14 & 10 & 2 & 10 & 15
+  \end{pmatrix}, \\
+  \mathsf{RECUT} &= \begin{pmatrix}
+    24 & 26 & 13 & 14 & 9 & 30 & 11 \\
+    25 & 22 & 9 & 2 & 11 & 5 & 11 \\
+    25 & 26 & 27 & 7 & 21 & 10 & 30
+  \end{pmatrix}.
+\end{align*}
+Exhaustive checks over all $3^7 = 2{,}187$ complete $7$-chore allocations and all $7 \cdot 3^6 = 5{,}103$ partial $6$-chore allocations (performed in Audit~5 of \texttt{three\_type\_chores\_master\_verify.py}) establish:
+\begin{itemize}
+  \item On $\mathsf{MINIMUM}$ (own-cost vector $(28, 20, 18)$ on $P$) and $\mathsf{MAXIMUM}$ (own-cost vector $(24, 33, 12)$ on $P$), $P$ is strong $\EFX$, cannot absorb chore $6$ into any single bundle, is strictly Pareto-extremal among all $6$-chore strong $\EFX$ allocations (minimal on $\mathsf{MINIMUM}$, maximal on $\mathsf{MAXIMUM}$), and is not dominated by any complete $7$-chore strong $\EFX$ allocation in the corresponding direction—even though complete $7$-chore strong $\EFX$ allocations exist for both instances.
+  \item On $\mathsf{RECUT}$, $P$ is strong $\EFX$ with no envy-improving $2$- or $3$-cycles, admits no single-item insertion, fails all $3 \cdot 2^5 = 96$ possible $2$-agent recuts of $A_i \cup A_j \cup \{6\}$, and admits no sink swap replacing an owned chore by a cheaper chore $6$; yet the $3$-way reorganization $(\{0,2\}, \{3,4,5\}, \{1,6\})$ is complete strong $\EFX$.
+  \item For $m = 6$, the instance $((5,5,8,1,2,3), (3,3,5,5,2,3), (5,5,5,5,3,3))$ satisfies strong $\EFX$ on $P$ (own-costs $(10,10,6)$), yet swapping $A_0 \leftrightarrow A_1$ strictly reduces both agents' costs to $(9,6,6)$ while breaking strong $\EFX$ (agent $0$ now has trimmed cost $8 > 6 = c_0(A_2)$).
+  \item For $m = 9$, three identical agents with costs $(5,5,3,3,3,3,1,1,1)$ satisfy strong $\EFX$ on $P$ (bundle costs $(10,6,6)$), yet adding one unit-cost chore to every bundle raises agent $0$'s trimmed cost to $10 > 7$.
+\end{itemize}
+
+\section{Formal Lean~4 and Standalone Python Verification}\label{sec:formal}
+
+We formalized Theorems~\ref{thm:main} and~\ref{thm:t4barrier} in pure Lean~4.36.0 using only the Lean core library. The Lean package (\texttt{lean/ThreeTypeChoresEFX/}) consists of seven modules:
+\begin{itemize}
+  \item \texttt{OrderedRing.lean}: minimal \texttt{LinOrdCommRing} typeclass (instantiated on \texttt{Int}), integer scalar multiplication \texttt{zsmul}, linear forms \texttt{linForm}, and division-free \texttt{farkas\_sound}.
+  \item \texttt{Defs.lean}: exact \texttt{finSum}, \texttt{bundleCost}, \texttt{IsEFX0}, \texttt{HasAtMostThreeTypes}, and \texttt{countType}.
+  \item \texttt{Insertion.lean} proves sink normalization
+  (\texttt{exists\_sink\_preserving\_efx0}, Lemma~\ref{lem:norm}) and shared-cheapest
+  insertion (\texttt{shared\_cheapest\_insertion\_any}, Lemma~\ref{lem:insert}).
+  \item \texttt{CertData.lean}: all $250$ exact homogeneous integer Farkas decision-tree certificates split into five chunks of $50$ cases ($77.7$\,KB total).
+  \item \texttt{CertEngine.lean}: pure kernel-reducible checker \texttt{checkCase}, kernel proofs \texttt{chunk0\_valid}--\texttt{chunk4\_valid} and \texttt{all250KeysPresent\_true} (via \texttt{decide}, with zero \texttt{native\_decide}), and soundness \texttt{exists\_valid\_seed\_alloc}.
+  \item \texttt{Barriers.lean} proves Theorem~\ref{thm:t4barrier}. The existence
+  proof is \texttt{four\_types\_efx0\_exists}. The lower bound is
+  \texttt{four\_types\_unbounded\_imbalance}.
+  \item \texttt{MainTheorem.lean}: constructive \texttt{allocFromCounts}, canonical profile reduction, and the full proof of \texttt{three\_agents\_three\_chore\_types\_efx0} (Theorem~\ref{thm:main}).
+\end{itemize}
+Running \texttt{lake build} completes cleanly with zero errors, zero warnings, and the following \texttt{\#print axioms} output:
+\begin{verbatim}
+'ThreeTypeChoresEFX.three_agents_three_chore_types_efx0' depends on axioms:
+  [propext, Classical.choice, Quot.sound]
+'ThreeTypeChoresEFX.four_types_efx0_exists' depends on axioms:
+  [propext, Classical.choice, Quot.sound]
+'ThreeTypeChoresEFX.four_types_unbounded_imbalance' depends on axioms:
+  [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+In particular, neither \texttt{sorryAx} nor \texttt{Lean.ofReduceBool} appears anywhere.
+
+Independently, \texttt{three\_type\_chores\_master\_verify.py} (pure Python~3 stdlib, zero floats, AST-verified zero \texttt{float} literals and zero \texttt{ast.Div} operators) parses \texttt{CertData.lean} directly and passes all six audits in under $1.5$ seconds: (1)~all $250$ homogeneous Farkas trees ($276$ candidates, $782$ leaves, max $3$ leaves/tree); (2)~independent exact rational Sutherland--Hodgman polygon decomposition over $0 \le x \le y \le 1$ confirming total area $1/2$ per agent and explicit integer $\EFX$ realizations; (3)~constructive Shared-Cheapest Insertion on $315$ instances with zeros and ties; (4)~Theorem~\ref{thm:t4barrier} constructive witnesses and exhaustive enumeration at $M = 15, 16$; (5)~Theorem~\ref{thm:m7barriers} exhaustive checks; and (6)~AST zero-float self-audit.
+
+\paragraph{AI contribution.}
+AI agents contributed to developing the proof reductions and certificates,
+writing the Lean formalization and Python verification code, auditing the
+results, and drafting the manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,45 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{NineChores2026}
+{Anonymous}, \emph{Nine chores for three agents}, 2026, Unrefereed preprint,
+  version 1.1.0-candidate, Zenodo, doi:10.5281/zenodo.23234194.
+
+\bibitem{AzizEtAl2023}
+Haris Aziz, Jeremy Lindsay, Angus Ritossa, and Mashbat Suzuki, \emph{Fair
+  allocation of two types of chores}, 2023, arXiv:2211.00879v2.
+
+\bibitem{CaragiannisEtAl2019}
+Ioannis Caragiannis, David Kurokawa, Herv{\'e} Moulin, Ariel~D. Procaccia,
+  Nisarg Shah, and Junxing Wang, \emph{The unreasonable fairness of maximum
+  {N}ash welfare}, ACM Transactions on Economics and Computation \textbf{7}
+  (2019), no.~3, 12:1--12:32.
+
+\bibitem{ChaudhuryGargMehlhorn2024}
+Bhaskar~Ray Chaudhury, Jugal Garg, and Kurt Mehlhorn, \emph{{EFX} exists for
+  three agents}, Journal of the ACM \textbf{71} (2024), no.~1, 4:1--4:27.
+
+\bibitem{HeTao2026}
+Wentao He and Biaoshuai Tao, \emph{{EFX} for additive chores: Nonexistence,
+  pareto incompatibility, and bi-valued existence}, 2026, arXiv:2606.08872.
+
+\bibitem{KobayashiMaharaSakamoto2023}
+Yusuke Kobayashi, Ryoga Mahara, and Souta Sakamoto, \emph{{EFX} allocations for
+  indivisible chores: Matching-based approach}, 2023, arXiv:2305.04168.
+
+\bibitem{PlautRoughgarden2020}
+Benjamin Plaut and Tim Roughgarden, \emph{Almost envy-freeness with general
+  valuations}, SIAM Journal on Discrete Mathematics \textbf{34} (2020), no.~2,
+  1039--1068.
+
+\bibitem{Zhang2026}
+Xinkai Zhang, \emph{{EFX} allocations for three agents and seven or eight
+  chores}, 2026, arXiv:2609.10585.
+
+\end{thebibliography}

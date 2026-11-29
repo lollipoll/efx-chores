@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Seth Rehwaldt},pdftitle={Envy-free up to any chore with three agents and at most three exceptional items}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\EFX}{\mathrm{EFX}_0}
+\title{Envy-free up to any chore with three agents and at most three exceptional items}
+\author{Seth Rehwaldt}
+\date{November 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider three agents who must divide indivisible chores and whose nonnegative
+costs add over items. Suppose all but at most three chores have the same
+cost column. There is a complete allocation that is envy-free up to removing
+any owned chore, including an owned chore of zero cost. There is no bound
+on the number of copies of the common column or on the costs of the three
+exceptional items. A finite reduction yields 21 cases with 41 candidate
+allocations counted across the cases. The accompanying Lean proof constructs
+the existence argument over any linearly ordered commutative ring.
+\end{abstract}
+
+\section{The result}
+Let $M$ be a finite set of physical chores. Each of three agents has a
+nonnegative cost $c_i(e)$ for doing item $e$, and
+$c_i(S)=\sum_{e\in S}c_i(e)$. A column is the vector
+$(c_0(e),c_1(e),c_2(e))$. Agents can disagree on the price of every column.
+
+\begin{theorem}\label{thm:main}
+Suppose $E\subseteq M$ has size at most three and the items in $M\setminus E$
+all have the same column. There is a partition $(X_0,X_1,X_2)$ of $M$ such
+that for every agent $i$, every agent $j$, and every $g\in X_i$,
+\[
+                      c_i(X_i\setminus\{g\})\le c_i(X_j).
+\]
+This holds for real costs and, more generally, for costs in any linearly
+ordered commutative ring.
+\end{theorem}
+
+The fairness condition $\EFX$ includes zero-cost chores in the deletion
+test. Empty bundles are allowed. The restriction is on the number of
+exceptional physical items. The theorem leaves open four-type instances in
+which all four types can have arbitrary multiplicities.
+
+For example, consider eight copies of $U$ and one each of $A,B,Z$ with the
+following prices. One fair assignment and the tightest comparisons for
+that assignment are displayed at right.
+\[
+\begin{array}{c|rrrr}
+ i & U&A&B&Z\\ \midrule
+0&4&1&7&11\\1&6&11&1&13\\2&3&8&9&7
+\end{array}
+\qquad
+\begin{array}{c|l|r|r}
+i & X_i & \max_{g\in X_i}c_i(X_i\setminus\{g\}) & \min_{j\ne i} c_i(X_j)\\ \midrule
+0&2U+A+B &15&16\\1&2U+Z &19&24\\2&4U &9&13
+\end{array}
+\]
+All three observers rank the four columns differently and use four distinct
+prices. This instance therefore falls outside the two-column result of
+Aziz et al.\ \cite{aziz} and outside the shared-order, personalized
+bi-valued, and at-most-six-chore hypotheses of Kobayashi, Mahara and
+Sakamoto \cite{kms}. Zhang covers seven and eight arbitrary chores
+\cite{zhang}. A public computational candidate treats nine arbitrary
+chores \cite{nine}. These item-count results address a different restriction.
+He and Tao give negative examples already with three chore types for each
+number of agents at least four \cite{he}.
+
+\section{From unbounded multiplicity to a finite certificate}
+The complete proof is in the supplementary source. We describe the
+reductions that allow a finite certificate to cover arbitrary costs and
+arbitrarily many chores. Let $k$ be the number of copies of $U$.
+
+\paragraph{Cheapest chores.}
+With at most two exceptions, or when there is no bulk chore, the existence
+theorem for three agents and at most three columns applies. Its complete
+Lean proof is included as a dependency \cite{three}. If two agents share a
+cheapest physical chore, remove it, invoke induction on the smaller instance
+and use shared-cheapest insertion. This is the consequence of the matching
+argument in \cite[Lemma~4.2]{kms} used in \cite[\S4]{zhang}. Otherwise the
+three chosen cheapest types are distinct. Either all three are exceptional
+items or exactly two are exceptional items and the remaining minimum is $U$.
+
+For an exceptional minimum, lower its price in that observer's row to zero.
+If the observer receives it, deleting it realizes the largest own cost after
+a deletion at either price. If a rival receives it, restoring its price
+can only increase that rival's cost to the observer. We use the
+minimum-lowering observation also described in \cite{nine}.
+
+\paragraph{The mixed case.}
+Label the two exceptional minima $A,B$ for agents 0 and 1. Write $u_i$
+for the price of a bulk copy to agent $i$, and $z_i$ for the price of
+the remaining exceptional chore $Z$. If
+$z_i\ge\lceil k/2\rceil u_i$ for every $i$, agent 2 can receive $Z$ alone.
+For even $k$, give each other agent her lowered minimum and half the bulk.
+For $k=2q+1$, give the extra copy to an agent who values the other's
+exception at least as highly as a bulk copy, if one exists. When both
+cross-prices are below the respective bulk prices, give both exceptions
+and $q$ bulk copies to agent 0 and the $q+1$ other copies to agent 1.
+In this last case each agent's largest remainder is at most $(q+1)u_i$,
+and agent 1's remainder is $qu_1$, which fits the smaller bundle in her row.
+
+Outside that cutoff, let $t$ be the last integer before the first failure of
+the common inequality $ju_i\le z_i$ as $j$ runs from 0 through
+$\lceil k/2\rceil$. Thus $2t<k$, all residuals $z_i-tu_i$ are nonnegative,
+and some residual is strictly below its row's bulk price. That row has
+positive bulk price, even when another observer prices $U$ at zero.
+Write $k-2t=3g+r$ with $0\le r<3$. Keep $r$, $T=\min(t,1)$,
+$G=\min(g,1)$, and an index of a small-residual row. Swapping agents 0
+and 1 together with $A$ and $B$ identifies the reflected choices.
+The mixed case gives eighteen domains. Three more domains, indexed by
+$k\bmod 3$, cover the case of three exceptional minima.
+
+\paragraph{Lifting a small allocation.}
+In the mixed case a seed contains $2T+3G+r$ bulk chores. Write $d_j$ for
+its bulk counts and $h$ for the owner of $Z$. The full counts are
+\[
+ d_j+(g-G)+(t-T)\mathbf{1}_{j\ne h}.
+\]
+Raising the seed price of $Z$ by $(t-T)u_i$ gives each bundle the same
+cost increment $(g-G+t-T)u_i$ in observer $i$'s row. The comparison for
+deletion of $Z$ can only improve. A first bulk copy in a bundle introduces
+a new deletion test. The certificate explicitly checks the seed inequality
+for that hypothetical deletion wherever the lift can introduce it.
+In the three-exceptional-minima case only equal bulk padding is needed.
+
+\paragraph{Finite verification.}
+Each row has a tree of linear inequalities in the remaining prices. A leaf
+retains candidate allocations with integer certificates for every required
+deletion comparison. Nonnegative integer combinations of the leaf constraints
+imply those comparisons. Intersecting one leaf from each row always leaves
+a common allocation. The seed also keeps $A,B$ away from agent 2 in the
+mixed case, permitting her lowered prices for those items to be restored.
+The proof handles her zero-bulk case directly and assigns all physical
+items after restoring the original prices.
+
+Across the 21 canonical domains there are 41 distinct seeds counted
+per domain, 86 leaves, 51 triples of leaves and 765 arithmetic identities.
+These numbers describe the finite certificate. The induction and lifts
+prove the claim for every $k$.
+
+\section{Verification and provenance}
+The supplement includes the Lean 4.36.0 sources for both the theorem and
+its three-column dependency. Two Python checkers replay the certificates.
+One also checks the price-domain partition in exact rational arithmetic.
+A separate statement takes a list of at most three exceptional physical
+items and explicitly omits the chosen chore from the sum over its owner's
+bundle. Lean checks this statement as a consequence of the main theorem.
+Nanoda 0.4.17, a separately implemented type checker, accepted its exported
+dependency closure of 4,610 declarations with only the three standard
+axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}
+permitted. Reproduction commands are in \texttt{REPRODUCE.txt}.
+
+\paragraph{AI contribution.}
+AI agents developed the proof reductions and certificates, wrote the
+Lean formalization and Python checkers, performed adversarial checks,
+and drafted the exposition. The two agent reviews were part of this
+project. This version is a preprint. Reports of earlier results implying
+Theorem~\ref{thm:main} and independent reproductions are welcome.
+
+\begin{thebibliography}{9}
+\bibitem{aziz} H. Aziz, J. Lindsay, A. Ritossa and M. Suzuki.
+\emph{Fair Allocation of Two Types of Chores}.
+\href{https://arxiv.org/abs/2211.00879}{arXiv:2211.00879}.
+\bibitem{kms} Y. Kobayashi, R. Mahara and S. Sakamoto.
+\emph{EFX Allocations for Indivisible Chores: Matching-Based Approach}.
+\href{https://arxiv.org/abs/2305.04168}{arXiv:2305.04168}.
+\bibitem{zhang} X. Zhang. \emph{EFX Allocations for Three Agents and Seven or
+Eight Chores}. \href{https://arxiv.org/abs/2609.10585v2}{arXiv:2609.10585v2}.
+\bibitem{nine} Anonymous. \emph{Nine Chores for Three Agents}. Computational
+candidate, October 8, 2026. \href{https://evidencepress.org/releases/efx-nine-chores/}{Release and evidence}.
+\bibitem{he} W. He and B. Tao. \emph{EFX for Additive Chores: Nonexistence,
+Pareto Incompatibility, and Bi-Valued Existence}.
+\href{https://arxiv.org/abs/2606.08872v2}{arXiv:2606.08872v2}.
+\bibitem{three} S. Rehwaldt. \emph{The Agent Threshold for EFX with Three
+Types of Indivisible Chores}. Companion work, 2026. Formal theorem
+\texttt{three\_agents\_three\_chore\_types\_efx0}, included in this supplement.
+\end{thebibliography}
+\end{document}

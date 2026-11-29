@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "three_type_chores_efx",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

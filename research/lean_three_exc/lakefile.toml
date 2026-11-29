@@ -1,0 +1,12 @@
+name = "three_exception_chores_efx"
+version = "0.1.0"
+defaultTargets = ["ThreeExc"]
+# One thread per Lean compiler. audit/replay.py also serializes Lake module builds.
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "ThreeTypeChoresEFX"
+srcDir = "../../papers/three_type_chores_efx/lean"
+
+[[lean_lib]]
+name = "ThreeExc"

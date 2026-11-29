@@ -1,0 +1,40 @@
+Envy-free up to any chore with three agents and at most three exceptional items
+Supplement to the November 27, 2026 preprint
+
+Run these commands from the extracted archive root on Linux. The tests used
+Python 3.12 and Lean 4.36.0. Put the bin directory of that Lean toolchain on
+PATH so that lake and lean resolve to the pinned version.
+
+1. Check the supplied files and replay the exact integer/rational certificates.
+
+   sha256sum -c SHA256SUMS
+   python3 -I -B research/round17_verify.py
+   python3 -I -B research/round17_ag_audit.py
+
+   Expect 21 domains, 41 seeds, 86 leaves, and 765 Farkas identities.
+   The final two-repeated-type experiment in the second script is exploratory.
+   The preprint theorem concerns one repeated column and at most three exceptions.
+
+2. Build the complete statement about physical chores.
+
+   python3 -I -B research/lean_three_exc/audit/replay.py
+
+   In a new extraction this is a source-only build. It compiles one module
+   at a time and leaves the build available for step 3. To request a separate
+   cold rebuild on a later run, add --fresh. All project-specific Lean sources
+   are included. CheckStatement.lean checks the public theorem and prints
+   its standard axioms.
+
+3. Recheck the theorem using a literal deletion sum and a separate kernel.
+
+   python3 -I -B papers/three_exception_chores_efx/verify_publication.py
+
+   This step also needs leanexport (format 3.1.0) and nanoda_bin 0.4.17
+   available in Lake's environment. It builds PublicationCheck.lean, exports
+   its named theorem and transitive dependencies, and runs Nanoda against a
+   three-axiom allowlist. Expect "Checked 4610 declarations with no errors".
+   Nanoda is documented at https://github.com/ammkrn/nanoda_lib.
+
+The theorem is ThreeExc.three_agents_three_exceptions_efx0. The separate
+formulation is PublicationCheck.literal_item_deletion. ThreeTypeChoresEFX.Defs
+defines additive bundle cost and strong EFX for physical items.

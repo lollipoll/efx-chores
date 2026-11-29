@@ -1,0 +1,16 @@
+name = "three_type_chores_efx"
+version = "0.1.0"
+defaultTargets = ["ThreeTypeChoresEFX"]
+
+[[lean_lib]]
+name = "ThreeTypeChoresEFX"
+roots = [
+  "ThreeTypeChoresEFX",
+  "ThreeTypeChoresEFX.OrderedRing",
+  "ThreeTypeChoresEFX.Defs",
+  "ThreeTypeChoresEFX.Insertion",
+  "ThreeTypeChoresEFX.CertData",
+  "ThreeTypeChoresEFX.CertEngine",
+  "ThreeTypeChoresEFX.Barriers",
+  "ThreeTypeChoresEFX.MainTheorem",
+]
