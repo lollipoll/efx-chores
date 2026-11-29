@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: Cite this record for the Lean formalizations and verification code. Cite the individual preprints for the mathematical results.
+message: Cite the Zenodo archive for the Lean formalizations and verification code. Cite the individual preprints for the mathematical results.
 type: software
 title: "Envy-free allocation of indivisible chores: Lean proofs and verification artifacts"
 version: "1.0.0"
+doi: "10.5281/zenodo.24643440"
 license: MIT
 authors:
   - family-names: Rehwaldt
@@ -21,3 +22,18 @@ keywords:
   - additive costs
   - Lean 4
   - Farkas certificates
+references:
+  - type: article
+    title: "Envy-free up to any chore with three agents and at most three exceptional items"
+    authors:
+      - family-names: Rehwaldt
+        given-names: Seth
+    year: 2026
+    url: "https://aixiv.science/abs/aixiv.261129.000004"
+  - type: article
+    title: "The Agent Threshold for EFX with Three Types of Indivisible Chores"
+    authors:
+      - family-names: Rehwaldt
+        given-names: Seth
+    year: 2026
+    url: "https://aixiv.science/abs/aixiv.261129.000005"

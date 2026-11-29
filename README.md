@@ -2,10 +2,12 @@
 
 Two preprints by Seth Rehwaldt establish complete strong envy-freeness up to any chore (EFX₀) for three agents with nonnegative additive costs under two restrictions on the cost columns. Strong EFX tests deletion of every owned chore, including chores of zero cost. The existence theorems are formalized over linearly ordered commutative rings.
 
+For the Lean proofs, verification code, and reproducibility materials, cite the [v1.0.0 Zenodo archive (DOI 10.5281/zenodo.24643440)](https://doi.org/10.5281/zenodo.24643440).
+
 | Preprint | Files |
 | --- | --- |
-| **Envy-free up to any chore with three agents and at most three exceptional items.** All but at most three physical chores share one cost column. | [PDF](papers/three_exception_chores_efx/preprint.pdf), [LaTeX](papers/three_exception_chores_efx/preprint.tex), [reproducibility supplement](papers/three_exception_chores_efx/preprint_supplement.zip) |
-| **The Agent Threshold for EFX with Three Types of Indivisible Chores.** At most three cost columns may occur, each with arbitrary multiplicity. The paper also gives a four-type family that forces unbounded imbalance. | [PDF](papers/three_type_chores_efx/main.pdf), [LaTeX](papers/three_type_chores_efx/main.tex), [companion verification guide](papers/three_type_chores_efx/README.md) |
+| **Envy-free up to any chore with three agents and at most three exceptional items.** All but at most three physical chores share one cost column. | [aiXiv](https://aixiv.science/abs/aixiv.261129.000004), [PDF](papers/three_exception_chores_efx/preprint.pdf), [LaTeX](papers/three_exception_chores_efx/preprint.tex), [reproducibility supplement](papers/three_exception_chores_efx/preprint_supplement.zip) |
+| **The Agent Threshold for EFX with Three Types of Indivisible Chores.** At most three cost columns may occur, each with arbitrary multiplicity. The paper also gives a four-type family that forces unbounded imbalance. | [aiXiv](https://aixiv.science/abs/aixiv.261129.000005), [PDF](papers/three_type_chores_efx/main.pdf), [LaTeX](papers/three_type_chores_efx/main.tex), [companion verification guide](papers/three_type_chores_efx/README.md) |
 
 The three-exception proof imports the three-type proof. The hypotheses describe different classes of instances.
 

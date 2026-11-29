@@ -3,6 +3,8 @@
 **Author:** Seth Rehwaldt  
 **Status:** Formally verified in Lean 4.36.0 (zero `sorry`, zero `native_decide`, zero custom axioms, zero Mathlib dependencies) and cross-verified by a standalone zero-float Python verifier.
 
+[aiXiv preprint](https://aixiv.science/abs/aixiv.261129.000005) · [Zenodo verification archive (DOI 10.5281/zenodo.24643440)](https://doi.org/10.5281/zenodo.24643440)
+
 ## Main Results
 
 1. **Theorem 1 (`ThreeTypeChoresEFX.three_agents_three_chore_types_efx0`):**  
